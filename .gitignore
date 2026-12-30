@@ -1,0 +1,8 @@
+# Private notes: never published
+private/
+
+# Python cache
+__pycache__/
+
+# Local agent instructions
+AGENTS.md
