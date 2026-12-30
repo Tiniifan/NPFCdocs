@@ -15,6 +15,22 @@ const SECTIONS = [
           fr: 'Les 12 types, les poids cachés et ce que font les joueurs sans ballon.',
         },
       },
+      {
+        path: 'players/special-skills',
+        title: { en: 'Special skills', fr: 'Compétences spéciales' },
+        summary: {
+          en: 'The 14 match skills and 6 goal celebrations unlocked by Special Combos, with no slot limit.',
+          fr: 'Les 14 compétences de match et 6 célébrations débloquées par les combos spéciaux, sans limite.',
+        },
+      },
+      {
+        path: 'players/all-star',
+        title: { en: 'All Star team', fr: 'Équipe All-star' },
+        summary: {
+          en: 'How the 18 players are chosen, position by position, and what a call-up does to potential.',
+          fr: 'Comment les 18 joueurs sont choisis, poste par poste, et l’effet d’une convocation sur le potentiel.',
+        },
+      },
     ],
   },
   {
