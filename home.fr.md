@@ -5,7 +5,3 @@ NPFCdocs a pour but de démystifier les points obscurs de Nintendo Pocket Footba
 ## Sommaire
 
 <!-- pages -->
-
-## Lire ces pages
-
-Une valeur notée `unk` n’est pas encore identifiée.

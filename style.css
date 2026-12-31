@@ -445,6 +445,49 @@ thead th {
 	border-bottom: 2px solid var(--ink);
 }
 
+/* Column headings that sort the table. */
+.sort {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.sort:hover {
+	color: var(--accent);
+}
+.sort::after {
+	content: "\2195";
+	margin-left: 5px;
+	color: var(--control);
+	font-weight: 400;
+}
+[aria-sort="ascending"] .sort::after {
+	content: "\2191";
+	color: var(--accent);
+	font-weight: 700;
+}
+[aria-sort="descending"] .sort::after {
+	content: "\2193";
+	color: var(--accent);
+	font-weight: 700;
+}
+
+/* Pixel art in a table: enlarged without blur, with the text centred beside it. */
+td img {
+	display: block;
+	width: 40px;
+	image-rendering: pixelated;
+}
+
+tr:has(img) td {
+	padding-top: 4px;
+	padding-bottom: 4px;
+	vertical-align: middle;
+}
+
 .page-list {
 	margin: 16px 0;
 	padding: 0;

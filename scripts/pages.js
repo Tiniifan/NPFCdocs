@@ -8,6 +8,14 @@ const SECTIONS = [
     title: { en: 'Players', fr: 'Joueurs' },
     pages: [
       {
+        path: 'players/starting-squad',
+        title: { en: 'Starting squad', fr: 'Équipe de départ' },
+        summary: {
+          en: 'How your first 15 players are chosen, their formation, and the money you have left.',
+          fr: 'Comment vos 15 premiers joueurs sont choisis, leur formation et l’argent qu’il vous reste.',
+        },
+      },
+      {
         path: 'players/player-types',
         title: { en: 'Player types', fr: 'Types de joueur' },
         summary: {

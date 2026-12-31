@@ -5,7 +5,3 @@ NPFCdocs sets out to demystify what Nintendo Pocket Football Club never explains
 ## Contents
 
 <!-- pages -->
-
-## Reading these pages
-
-A value marked `unk` has not been identified yet.

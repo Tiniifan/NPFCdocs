@@ -112,6 +112,11 @@
     const box = el('div');
     box.innerHTML = toHtml(source);
 
+    // A small local server can refuse some pictures when a page asks for hundreds at once: ask again.
+    for (const image of box.querySelectorAll('img')) {
+      image.addEventListener('error', () => setTimeout(() => { image.src = image.src; }, 500), { once: true });
+    }
+
     const used = new Set();
     for (const heading of box.querySelectorAll('h1, h2, h3, h4')) {
       const base = slug(heading.textContent);
@@ -127,6 +132,15 @@
       table.replaceWith(wrapper);
       wrapper.append(table);
     }
+
+    // <!-- sortable 6 --> before a table: readers can sort it, and it starts with the largest values of column 6.
+    const comments = document.createTreeWalker(box, NodeFilter.SHOW_COMMENT);
+    while (comments.nextNode()) {
+      const marker = comments.currentNode;
+      const column = marker.data.match(/^ sortable (\d+) $/);
+      const table = column && marker.nextElementSibling?.querySelector('table');
+      if (table) makeSortable(table, column[1] - 1);
+    }
 	
     for (const code of box.querySelectorAll('code.language-typemap')) {
       code.parentElement.replaceWith(regionMap(code.textContent));
@@ -136,6 +150,46 @@
       code.parentElement.replaceWith(trainingTable(code.textContent.trim()));
     }
     return box;
+  }
+
+  // ---------- Sortable tables ----------
+
+  // Grades (D C E D) are worth their total, numbers their value; anything else is sorted as text.
+  function sortValue(text) {
+    if (/^[A-G]( [A-G])+$/.test(text)) return [...text.replace(/ /g, '')].reduce((sum, grade) => sum + 71 - grade.charCodeAt(0), 0);
+    const [, below, number] = text.match(/^(<\s*)?(\d.*)/) || [];
+    if (!number) return text;
+    // "< 1 %" comes just under "1 %".
+    return parseFloat(number.replace(/\s|,(?=\d{3})/g, '').replace(',', '.')) - (below ? 0.001 : 0);
+  }
+
+  function makeSortable(table, startColumn) {
+    const body = table.tBodies[0];
+    const headings = [...table.tHead.rows[0].cells];
+    const rows = [...body.rows].map((row) => ({ row, values: [...row.cells].map((cell) => sortValue(cell.textContent.trim())) }));
+
+    const sort = (column, descending) => {
+      const order = (a, b) => (typeof a === 'number' && typeof b === 'number' ? a - b : String(a).localeCompare(String(b), lang));
+      const sorted = [...rows].sort((a, b) => order(a.values[column], b.values[column]) * (descending ? -1 : 1));
+      body.append(...sorted.map(({ row }) => row));
+      headings.forEach((heading) => heading.removeAttribute('aria-sort'));
+      headings[column].setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+    };
+
+    headings.forEach((heading, column) => {
+      // A column of pictures has nothing to sort.
+      if (rows.every(({ values }) => values[column] === '')) return;
+      const numeric = typeof rows[0].values[column] === 'number';
+      heading.replaceChildren(el('button', {
+        type: 'button',
+        class: 'sort',
+        onclick: () => {
+          const current = heading.getAttribute('aria-sort');
+          sort(column, current ? current === 'ascending' : numeric);
+        },
+      }, ...heading.childNodes));
+    });
+    sort(startColumn, true);
   }
 
   // A ```typemap block holds "key Name" lines, then "Y= n: cells" rows.
