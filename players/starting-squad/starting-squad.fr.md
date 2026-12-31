@@ -60,8 +60,6 @@ Votre club commence avec un budget de **8 000**. La valeur de chaque joueur est 
 | 1 050 | 6 950 | 14 % |
 | 1 100 ou plus | 6 900 ou moins | < 0,1 % |
 
-Le budget dépend ensuite du statut de votre club.
-
 <!-- detailed -->
 Les 50 supplémentaires viennent des derniers joueurs tirés. Les valeurs vont de 50 en 50 : le jeu ne trouve donc pas toujours un joueur qui vaut exactement ce qu'il lui reste à dépenser, et en prend un légèrement moins cher.
 <!-- /detailed -->

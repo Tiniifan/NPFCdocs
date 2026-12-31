@@ -31,14 +31,6 @@ const SECTIONS = [
           fr: 'Les 14 compétences de match et 6 célébrations débloquées par les combos spéciaux, sans limite.',
         },
       },
-      {
-        path: 'players/all-star',
-        title: { en: 'All Star team', fr: 'Équipe All-star' },
-        summary: {
-          en: 'How the 18 players are chosen, position by position, and what a call-up does to potential.',
-          fr: 'Comment les 18 joueurs sont choisis, poste par poste, et l’effet d’une convocation sur le potentiel.',
-        },
-      },
     ],
   },
   {
@@ -50,6 +42,27 @@ const SECTIONS = [
         summary: {
           en: 'What decides where a player runs: zones, play style, marking, stats and opponents.',
           fr: 'Ce qui décide des courses d’un joueur : zones, style de jeu, marquage, aptitudes et adversaires.',
+        },
+      },
+    ],
+  },
+  {
+    title: { en: 'Season', fr: 'Saison' },
+    pages: [
+      {
+        path: 'season/season-events',
+        title: { en: 'Season events', fr: 'Événements de saison' },
+        summary: {
+          en: 'The full calendar of events, including the StreetPass manager who can join a club in your league.',
+          fr: 'Le calendrier complet des événements, dont le manager StreetPass qui peut rejoindre un club de votre ligue.',
+        },
+      },
+      {
+        path: 'season/all-star',
+        title: { en: 'All Star', fr: 'All Star' },
+        summary: {
+          en: 'How the 18 players are chosen, position by position, and what a call-up does to potential.',
+          fr: 'Comment les 18 joueurs sont choisis, poste par poste, et l’effet d’une convocation sur le potentiel.',
         },
       },
     ],

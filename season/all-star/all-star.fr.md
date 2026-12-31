@@ -1,4 +1,4 @@
-# Équipe All-star
+# All Star
 
 Une fois par saison, le jeu choisit 18 joueurs pour l'équipe All-star. Ils peuvent venir de votre club, des autres clubs du championnat ou de clubs étrangers. Cette page explique comment chaque poste est jugé et ce qu'une convocation apporte vraiment à un joueur.
 

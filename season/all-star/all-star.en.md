@@ -1,4 +1,4 @@
-# All Star team
+# All Star
 
 Once a season, the game picks 18 players for the All Star team. They can come from your club, from the other clubs in the league or from clubs abroad. This page explains how each position is judged and what a call-up really gives a player.
 

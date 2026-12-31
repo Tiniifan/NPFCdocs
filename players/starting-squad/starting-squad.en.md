@@ -60,8 +60,6 @@ Your club starts with a budget of **8,000**. The value of each player is also th
 | 1,050 | 6,950 | 14% |
 | 1,100 or more | 6,900 or less | < 0.1% |
 
-The budget then depends on your club's standing.
-
 <!-- detailed -->
 The extra 50 come from the last players drawn. Values go up in steps of 50, so the game cannot always find a player worth exactly what it has left to spend, and takes a slightly cheaper one.
 <!-- /detailed -->
